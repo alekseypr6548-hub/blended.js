@@ -364,12 +364,22 @@ alert(getUserInfo());
 // console.log(calculateMonthlyExpenses(4000, 3000, 2000, 1000))
 // 'Витрати: 10000.00 грн. На день: 333.33 грн. Найбільша категорія: 4000.00 грн.'
 
-/*Task-14*/
+/*Задача-24*/
 // Написати функцію calculateDownloadTime, яка приймає:
 // розмір файлу в мегабайтах та швидкість інтернету в мегабайтах за секунду.
 // Функція повинна розрахувати час завантаження у секундах
 // та хвилинах.
 // Хвилини округлити вниз, секунди визначити як залишок.
+function calculateDownloadTime(size, speedPerSecond) {
+    const totalTimeDown = size / speedPerSecond;
+    //return totalTimeDown
+    const minutes = Math.floor(totalTimeDown / 60);
+    const seconds = totalTimeDown % 60;
+
+    return `Час завантаження: ${minutes} хвилина ${seconds} секунд.`
+
+}
+
 // console.log(calculateDownloadTime(600, 10))
 // 'Час завантаження: 1 хвилина 0 секунд.'
 // console.log(calculateDownloadTime(150, 5))
