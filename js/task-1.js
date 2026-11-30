@@ -357,6 +357,13 @@ alert(getUserInfo());
 // середню суму витрат на день (30 днів) та найбільшу категорію витрат.
 // Використати Math.max().
 // Суми округлити до двох знаків після коми.
+function calculateMonthlyExpenses(food, transport, bills, enterteimont) {
+    const totalExpenses = food + transport + bills + enterteimont; //общая сумма
+    const expensesPerDay = ((food + transport + bills + enterteimont) / 30).toFixed(2);//средние затраты в день
+    const biggestExpenses = (Math.max(food, transport, bills, enterteimont)).toFixed(2);//наибольшая категория затрат
+    return `Витрати: ${totalExpenses} грн. На день: ${expensesPerDay} грн. Найбільша категорія: ${biggestExpenses} грн.`
+}
+
 
 
 // console.log(calculateMonthlyExpenses(6000, 1500, 2500, 2000))
@@ -393,7 +400,20 @@ function calculateDownloadTime(size, speedPerSecond) {
 // 3. Обчислити вік.
 // 4. Згенерувати випадковий ID від 1000 до 9999.
 // 5. Повернути всю інформацію у вигляді шаблонного рядка.
+function createProfile(name, lastName, birthYear) {
+    //const fullName = name + lastName;
+    //console.log(fullName);
+    const fullName = name + " " + lastName;
+    const currentDate = new Date.getFullYear();
+    const ega = currentDate - birthYear;
+    const randomNum = Math.randoom() * 8999 + 1000;
+    return `Профіль: ${fullName}. Вік: ${age}. ID: ${randomNum}. Довжина імені: ${fullName.length}.`
+
+
+}
+
+
 // console.log(createProfile('Андрій', 'Коваленко', 2000))
 // 'Профіль: Андрій Коваленко. Вік: 26. ID: 5831. Довжина імені: 16.'
 // console.log(createProfile('Марія', 'Шевченко', 1998))
-// 'Профіль: Марія Шевченко. Вік: 28. ID: 1942. Довжина імені: 15.'
+// 'Профіль: Марія Шевченко. Вік: 28. ID: 1942. Довжина імені: 14.'
